@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle",
+    "SidorenkoConjecture.sidorenko_tree",
+    "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
