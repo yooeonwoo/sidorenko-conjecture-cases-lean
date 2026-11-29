@@ -46,8 +46,10 @@ sources:
     location: "https://doi.org/10.1090/S0002-9939-1965-0184950-3"
     relationship: "formalizes"
     note: >-
-      Proves Sidorenko's inequality for all paths P_n (Blakley-Roy inequality) as a consequence
-      of the tree entropy theorem.
+      Proves the symmetric nonnegative matrix inequality equivalent to Sidorenko's homomorphism
+      density inequality for all paths P_n (the Blakley-Roy inequality) directly via matrix/Holder
+      methods. In this formalization, the path statement is instead deduced from our formalized
+      finite-tree entropy theorem (since every nonempty path P_n is a tree).
     license: "unknown"
     author_endorsement: "not-contacted"
 
