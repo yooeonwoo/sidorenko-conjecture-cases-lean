@@ -122,6 +122,10 @@ theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
     (graphonEdgeDensity W) ^ H.edgeFinset.card ≤ graphonHomDensity H W := by
   sorry
 
+/-- Graphon Sidorenko inequality for `SimpleGraph.cycleGraph (2 * k)` (`1 ≤ k`, matching upstream
+`FormalConjectures/Wikipedia/SidorenkoConjecture.lean` verbatim): for `k ≥ 2` this is the even
+cycle $C_{2k}$ (`2 * k` edges); at `k = 1`, `SimpleGraph.cycleGraph 2` is the one-edge simple
+graph $K_2$ (`1` edge), where the inequality reduces to the edge-density identity. -/
 theorem sidorenko_even_cycle_graphon (k : ℕ) (hk : 1 ≤ k)
     (W : LimitObjects.Graphon) :
     (graphonEdgeDensity W) ^ (cycleGraph (2 * k)).edgeFinset.card ≤

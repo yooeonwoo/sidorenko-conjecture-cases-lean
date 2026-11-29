@@ -100,7 +100,10 @@ fidelity:
   divergences: >-
     All seven theorem declarations and supporting finite-graph and graphon density definitions
     match google-deepmind/formal-conjectures verbatim in namespace and type. No hypotheses were
-    added, strengthened, or weakened.
+    added, strengthened, or weakened. In particular, sidorenko_even_cycle_graphon keeps the
+    upstream hypothesis 1 <= k verbatim: for k >= 2, SimpleGraph.cycleGraph (2 * k) is the
+    even cycle C_{2k} (2*k edges), whereas at k = 1, SimpleGraph.cycleGraph 2 is the one-edge
+    simple graph K_2 (1 edge, reducing to the edge-density identity rather than a two-edge cycle).
 
 review:
   status: "self-assessed"
@@ -139,11 +142,16 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Exact match; proved directly via Fubini and Jensen with standard axioms only."
-    - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon C_{2k})"
+    - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon cycleGraph (2*k), k >= 1)"
       lean: "SidorenkoConjecture.sidorenko_even_cycle_graphon"
       module: "Solution"
       status: "proved"
-      note: "Exact match; proved via step-graphon L^1 approximation and spectral trace bound."
+      note: >-
+        Exact match with FormalConjectures/Wikipedia/SidorenkoConjecture.lean (which takes 1 <= k).
+        For k >= 2, SimpleGraph.cycleGraph (2 * k) is the even cycle C_{2k} (2*k edges), proved via
+        step-graphon L^1 approximation and spectral trace bound; at k = 1, SimpleGraph.cycleGraph 2
+        is the one-edge simple graph K_2 (1 edge), where the statement reduces to the edge-density
+        identity t(K_2, W) = t(K_2, W)^1.
     - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon trees)"
       lean: "SidorenkoConjecture.sidorenko_tree_graphon"
       module: "Solution"

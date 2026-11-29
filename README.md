@@ -10,7 +10,7 @@ Standalone Lean 4 (`v4.35.0-rc2` / Mathlib `v4.35.0-rc2`) formalization of seven
 
 ### Graphon Cases
 - `SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon` ($K_{A,B}$ in graphons)
-- `SidorenkoConjecture.sidorenko_even_cycle_graphon` ($C_{2k}$, $k \ge 1$ in graphons)
+- `SidorenkoConjecture.sidorenko_even_cycle_graphon` (`SimpleGraph.cycleGraph (2 * k)` for $k \ge 1$ in graphons: the even cycle $C_{2k}$ for $k \ge 2$, and the one-edge simple graph $K_2$ at $k = 1$, where the statement is the edge-density identity)
 - `SidorenkoConjecture.sidorenko_tree_graphon` (all finite trees in graphons)
 
 All seven theorems compile without `sorry`, `native_decide`, or custom axioms (`[propext, Classical.choice, Quot.sound]` only) and pass `leanchecker` and Palomar Comparator.
