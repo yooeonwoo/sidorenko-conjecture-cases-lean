@@ -23,8 +23,55 @@ public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Prod
 
 @[expose] public section
+
+namespace LimitObjects
+
+open MeasureTheory MeasureTheory.Measure Finset SimpleGraph
+
+abbrev UnitInterval : Type := Set.Icc (0 : ℝ) 1
+
+structure Graphon where
+  toFun : UnitInterval × UnitInterval → UnitInterval
+  measurable : Measurable toFun
+  symmetric : ∀ x y : UnitInterval, toFun (x, y) = toFun (y, x)
+
+instance : CoeFun Graphon (fun _ => UnitInterval × UnitInterval → UnitInterval) := ⟨Graphon.toFun⟩
+
+namespace Graphon
+
+@[ext]
+theorem ext {W₁ W₂ : Graphon} (h : ∀ p, W₁ p = W₂ p) : W₁ = W₂ := by
+  cases W₁; cases W₂; congr; funext p; exact h p
+
+def evalSym2 (W : Graphon) (e : Sym2 UnitInterval) : ℝ :=
+  Sym2.lift ⟨fun u v => (W (u, v) : ℝ), fun u v => by simp [W.symmetric]⟩ e
+
+def evalEdge {V : Type*} (W : Graphon) (x : V → UnitInterval) (e : Sym2 V) : ℝ :=
+  Sym2.lift ⟨fun u v => (W (x u, x v) : ℝ), fun u v => by simp [W.symmetric]⟩ e
+
+end Graphon
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+def graphonHomIntegrand (H : SimpleGraph V) [DecidableRel H.Adj]
+    (W : Graphon) (x : V → UnitInterval) : ℝ :=
+  ∏ e ∈ H.edgeFinset, W.evalEdge x e
+
+noncomputable def graphonHomDensity (H : SimpleGraph V) [DecidableRel H.Adj]
+    (W : Graphon) : ℝ :=
+  ∫ x : V → UnitInterval, graphonHomIntegrand H W x ∂(Measure.pi fun _ => volume)
+
+noncomputable def graphonEdgeDensity (W : Graphon) : ℝ :=
+  ∫ p : UnitInterval × UnitInterval, (W p : ℝ) ∂(volume.prod volume)
+
+end LimitObjects
 
 namespace SimpleGraph
 
@@ -107,5 +154,20 @@ theorem sidorenko_tree_subsingleton {V W : Type} [Fintype V] [Fintype W]
   rw [homDensity, homCount_eq_of_subsingleton H G]
   push_cast
   rw [div_self (ne_of_gt hWpow)]
+
+
+lemma prod_le_one_real {ι : Type*} {s : Finset ι} {f : ι → ℝ}
+    (h0 : ∀ i ∈ s, 0 ≤ f i) (h1 : ∀ i ∈ s, f i ≤ 1) : ∏ i ∈ s, f i ≤ 1 := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    have h0a := h0 a (Finset.mem_insert_self _ _)
+    have h1a := h1 a (Finset.mem_insert_self _ _)
+    have h0s : 0 ≤ ∏ i ∈ s, f i := Finset.prod_nonneg fun i hi => h0 i (Finset.mem_insert_of_mem hi)
+    have h1s : ∏ i ∈ s, f i ≤ 1 :=
+      ih (fun i hi => h0 i (Finset.mem_insert_of_mem hi)) (fun i hi => h1 i (Finset.mem_insert_of_mem hi))
+    exact (mul_le_mul_of_nonneg_right h1a h0s).trans (by simpa using h1s)
 
 end SidorenkoConjecture

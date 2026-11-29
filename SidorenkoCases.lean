@@ -4,3 +4,6 @@ public import SidorenkoCases.Defs
 public import SidorenkoCases.CompleteBipartite
 public import SidorenkoCases.EvenCycle
 public import SidorenkoCases.TreeAndPath
+public import SidorenkoCases.GraphonCompleteBipartite
+public import SidorenkoCases.GraphonEvenCycle
+public import SidorenkoCases.GraphonTree

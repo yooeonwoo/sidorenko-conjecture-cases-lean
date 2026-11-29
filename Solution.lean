@@ -23,6 +23,28 @@ open Finset SimpleGraph
 
 namespace SidorenkoConjecture
 
+open LimitObjects
+
+theorem sidorenko_tree_graphon {V : Type*} [Fintype V] [DecidableEq V]
+    (H : SimpleGraph V) [DecidableRel H.Adj] (hTree : H.IsTree)
+    (W : LimitObjects.Graphon) :
+    (graphonEdgeDensity W) ^ H.edgeFinset.card ≤ graphonHomDensity H W :=
+  TreeGraphon.graphon_of_weighted_matrix H (TreeGraphon.weighted_tree_bound H hTree) W
+
+theorem sidorenko_even_cycle_graphon (k : ℕ) (hk : 1 ≤ k)
+    (W : LimitObjects.Graphon) :
+    (graphonEdgeDensity W) ^ (cycleGraph (2 * k)).edgeFinset.card ≤
+      graphonHomDensity (cycleGraph (2 * k)) W :=
+  EvenCycleGraphon.graphon_of_weighted_matrix (cycleGraph (2 * k))
+    (EvenCycleGraphon.weighted_cycle_bound k hk) W
+
+open scoped Classical in
+theorem sidorenko_completeBipartiteGraph_graphon {A B : Type*} [Fintype A] [Fintype B]
+    [DecidableEq A] [DecidableEq B] (W : LimitObjects.Graphon) :
+    (graphonEdgeDensity W) ^ (completeBipartiteGraph A B).edgeFinset.card ≤
+      graphonHomDensity (completeBipartiteGraph A B) W :=
+  CompleteBipartiteGraphon.bound W
+
 theorem sidorenko_conjecture.variants.complete_bipartite (s t : ℕ)
     [DecidableRel (completeBipartiteGraph (Fin s) (Fin t)).Adj]
     {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]

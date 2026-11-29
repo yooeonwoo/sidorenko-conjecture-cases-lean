@@ -5,7 +5,10 @@
     "SidorenkoConjecture.sidorenko_conjecture.variants.complete_bipartite",
     "SidorenkoConjecture.sidorenko_conjecture.variants.even_cycle",
     "SidorenkoConjecture.sidorenko_tree",
-    "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy"
+    "SidorenkoConjecture.sidorenko_conjecture.variants.path_blakley_roy",
+    "SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon",
+    "SidorenkoConjecture.sidorenko_even_cycle_graphon",
+    "SidorenkoConjecture.sidorenko_tree_graphon"
   ],
   "permitted_axioms": [
     "propext",

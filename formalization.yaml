@@ -2,13 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Classic Cases of Sidorenko's Conjecture (Trees, Paths, Even Cycles, Complete Bipartite Graphs) in Lean 4"
+  name: "Classic Finite and Graphon Cases of Sidorenko's Conjecture (Trees, Paths, Even Cycles, Complete Bipartite Graphs) in Lean 4"
   description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of four foundational proved cases of
-    Sidorenko's conjecture: complete bipartite graphs K_{s,t}, even cycles C_{2k}, all finite
-    trees (Sidorenko 1993), and paths (Blakley-Roy 1965). Matches all four declarations in
-    google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/SidorenkoConjecture.lean)
-    verbatim.
+    A complete, sorry-free Lean 4 / Mathlib formalization of seven foundational proved cases of
+    Sidorenko's conjecture in both the finite-graph and graphon settings: complete bipartite
+    graphs K_{s,t}, even cycles C_{2k}, all finite trees (Sidorenko 1993), and paths
+    (Blakley-Roy 1965), together with the graphon inequalities for complete bipartite graphs,
+    even cycles, and trees. Matches all seven declarations and supporting homomorphism/graphon
+    density definitions in google-deepmind/formal-conjectures
+    (FormalConjectures/Wikipedia/SidorenkoConjecture.lean) verbatim.
   authors:
     - name: "Eonwoo Yoo"
       github: "yooeonwoo"
@@ -53,12 +55,14 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/SidorenkoConjecture.lean"
     relationship: "builds-on"
     note: >-
-      Matches all four theorem declarations and SimpleGraph.homCount / SimpleGraph.homDensity
-      from google-deepmind/formal-conjectures verbatim.
+      Matches all seven theorem declarations, SimpleGraph.homCount / SimpleGraph.homDensity, and
+      LimitObjects.Graphon / graphonEdgeDensity / graphonHomDensity from
+      google-deepmind/formal-conjectures verbatim.
 
 status:
   scope: >-
-    Proves all four theorems unconditionally without sorry, native_decide, or custom axioms.
+    Proves all seven finite-graph and graphon Sidorenko theorems unconditionally without sorry,
+    native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -69,11 +73,14 @@ automation:
       models: ["gpt-6.2-astra", "gemini-4-neon"]
       framework: "AI-assisted Lean 4 formalization"
       tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: GPT-6.2 Astra formalized all
-        four proofs from scratch (power-mean double counting for K_{s,t}, spectral trace moment
-        for C_{2k}, degree-biased Markov tree-walk entropy for trees and paths); coordination,
-        originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo
-        with Gemini 4 Neon.
+        Multi-component Lean 4 formalization under human direction: GPT-6.2 Astra formalized the
+        four finite-graph proofs from scratch (power-mean double counting for K_{s,t}, spectral
+        trace moment for C_{2k}, degree-biased Markov tree-walk entropy for trees and paths);
+        Gemini 4 Neon formalized all three graphon proofs from scratch (direct Fubini+Jensen for
+        complete bipartite graphons, and an L^1 step-graphon approximation bridge with weighted
+        matrix spectral trace and weighted Markov tree-walk entropy for even cycles and trees);
+        coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent verification
+        by Eonwoo Yoo with Gemini 4 Neon.
       cost:
         wall_time: "completed on 2026-11-29"
         spend_usd: "subscription-based"
@@ -89,9 +96,9 @@ automation:
 
 fidelity:
   divergences: >-
-    All four theorem declarations and supporting homomorphism density definitions match
-    google-deepmind/formal-conjectures verbatim in namespace and type. No hypotheses were added,
-    strengthened, or weakened.
+    All seven theorem declarations and supporting finite-graph and graphon density definitions
+    match google-deepmind/formal-conjectures verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
 
 review:
   status: "self-assessed"
@@ -125,6 +132,21 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Exact match; proved with standard axioms only."
+    - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon K_{a,b})"
+      lean: "SidorenkoConjecture.sidorenko_completeBipartiteGraph_graphon"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proved directly via Fubini and Jensen with standard axioms only."
+    - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon C_{2k})"
+      lean: "SidorenkoConjecture.sidorenko_even_cycle_graphon"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proved via step-graphon L^1 approximation and spectral trace bound."
+    - source: "Sidorenko (1993) / FormalConjectures SidorenkoConjecture.lean (graphon trees)"
+      lean: "SidorenkoConjecture.sidorenko_tree_graphon"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proved via step-graphon L^1 approximation and weighted Markov tree-walk entropy."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
